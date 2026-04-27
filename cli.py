@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from runway import monthly_burn, recommendation, runway_in_months
+from runway import monthly_burn, project_runway, recommendation, runway_in_months
 
 
 def load_expenses(path: str) -> dict:
@@ -21,6 +21,11 @@ def main() -> int:
         default="expenses.json",
         help="Path to JSON file of monthly expenses.",
     )
+    parser.add_argument(
+        "--project",
+        action="store_true",
+        help="Print a 12-month month-by-month cash projection.",
+    )
     args = parser.parse_args()
 
     expenses = load_expenses(args.expenses)
@@ -31,6 +36,12 @@ def main() -> int:
     print(f"Monthly burn: ${burn:,.0f}")
     print(f"Runway: {months:.1f} months")
     print(recommendation(months))
+
+    if args.project:
+        print("\nMonth-by-month projection:")
+        for row in project_runway(args.cash, expenses, 12):
+            print(f"  Month {row['month']:2d}: ${row['cash_remaining']:>10,.0f}")
+
     return 0
 
 
