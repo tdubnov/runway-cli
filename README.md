@@ -16,6 +16,12 @@ Runway: 12.5 months
 Focus on growth, not fundraising.
 ```
 
+For a month-by-month projection of cash decline, add `--project`:
+
+```bash
+python cli.py --cash 500000 --project
+```
+
 ## Files
 
 - `runway.py` — core calculations (`monthly_burn`, `runway_in_months`, `recommendation`)

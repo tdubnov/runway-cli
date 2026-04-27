@@ -18,3 +18,15 @@ def recommendation(months_left: float) -> str:
     if months_left < 9:
         return "Start the raise process."
     return "Focus on growth, not fundraising."
+
+
+def project_runway(cash, expenses, months=12):
+    """Return a month-by-month projection of remaining cash for the next N months."""
+    burn = monthly_burn(expenses)
+    # print("DEBUG: burn=", burn)
+    projection = []
+    remaining = cash
+    for m in range(1, months + 1):
+        remaining = remaining - burn
+        projection.append({"month": m, "cash_remaining": remaining})
+    return projection
