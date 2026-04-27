@@ -28,6 +28,10 @@ def test_negative_amount_converts():
     assert convert(-100, "USD", "USD") == -100
 
 
+def test_zero_amount_converts():
+    assert convert(0, "USD", "EUR") == 0
+
+
 def test_format_rounds_to_whole_units():
     eur = Currency("EUR")
     assert eur.format(1234.567) == "EUR 1,235"
