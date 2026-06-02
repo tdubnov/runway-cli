@@ -8,7 +8,10 @@ def monthly_burn(expenses: dict) -> float:
 
 def runway_in_months(cash: float, expenses: dict) -> float:
     """How many months of cash do we have left at the current burn rate?"""
-    return cash / monthly_burn(expenses)
+    burn = monthly_burn(expenses)
+    if burn <= 0:
+        return float("inf")
+    return cash / burn
 
 
 def recommendation(months_left: float) -> str:
